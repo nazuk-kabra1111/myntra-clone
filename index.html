@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myntra Clone | Fashion Store</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://kit.fontawesome.com/4b7a7a9f2d.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="navbar">
+    <a class="logo" href="#">
+      <img src="logo.png" alt="Myntra Logo">
+    </a>
+    <nav class="nav-links">
+      <a href="#">MEN</a>
+      <a href="#">WOMEN</a>
+      <a href="#">KIDS</a>
+      <a href="#">HOME</a>
+      <a href="#">BEAUTY</a>
+    </nav>
+
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="search" id="searchInput" placeholder="Search for products, brands and more">
+    </div>
+
+    <div class="nav-actions">
+      <a href="#" class="nav-action"><span class="action-icon"><i class="fa-regular fa-user" style="color: rgb(0, 0, 0);"></i></span><span>Profile</span></a>
+      <a href="#" class="nav-action"><span class="action-icon"><i class="fa-regular fa-heart" style="color: rgb(0, 0, 0);"></i></span><span>Wishlist</span></a>
+      <a href="#" class="nav-action bag-action">
+        <span class="bag-icon-wrap">
+            <span class="action-icon">
+                <i class="fa-solid fa-bag-shopping" style="color: rgb(0, 0, 0);"></i>
+            </span>
+            <span id="cartCount" class="cart-count">0</span>
+        </span>
+        <span>Bag</span>
+      </a>
+    </div>
+  </header>
+    <p id="emptyMessage" class="empty-message" hidden>No products found. Try another search.</p>
+
+  <script src="index.js"></script>
+</body>
+</html>
