@@ -158,6 +158,17 @@ searchInput.addEventListener("input", function() {
     displayProducts(filteredProducts);
 });
 
+const homeLogo = document.getElementById("homeLogo");
+
+// Return to home page when logo is clicked
+homeLogo.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    cartPage.style.display = "none";
+    mainContent.style.display = "block";
+
+});
 // Sort products by price
 sortSelect.addEventListener("change", function() {
 
@@ -182,3 +193,89 @@ sortSelect.addEventListener("change", function() {
 
 // Display products when page loads
 displayProducts(products);
+
+
+const bagButton = document.getElementById("bagButton");
+const mainContent = document.querySelector(".main-content");
+const cartPage = document.getElementById("cartPage");
+const cartItems = document.getElementById("cartItems");
+const totalAmount = document.getElementById("totalAmount");
+const backButton = document.getElementById("backButton");
+
+// Open shopping bag
+bagButton.addEventListener("click", function() {
+    mainContent.style.display = "none";
+    cartPage.style.display = "block";
+
+    displayCart();
+});
+bagButton.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    mainContent.style.display = "none";
+    cartPage.style.display = "block";
+
+    displayCart();
+});
+
+// Display cart products
+function displayCart() {
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<h3>Your shopping bag is empty!</h3>";
+    }
+
+    cart.forEach(function(product, index) {
+
+        total = total + product.price;
+
+        const cartItem = document.createElement("div");
+        cartItem.className = "cart-item";
+
+        cartItem.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+
+            <div class="cart-item-details">
+                <h3>${product.brand}</h3>
+                <p>${product.name}</p>
+                <p>Rs. ${product.price}</p>
+
+                <button class="remove-button" data-index="${index}">
+                    REMOVE
+                </button>
+            </div>
+        `;
+
+        cartItems.appendChild(cartItem);
+    });
+
+    totalAmount.textContent = total;
+}
+
+// Remove product from cart
+cartItems.addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("remove-button")) {
+
+        const index = Number(event.target.getAttribute("data-index"));
+
+        cart.splice(index, 1);
+
+        cartCount.textContent = cart.length;
+
+        displayCart();
+    }
+});
+
+// Return to product listing
+backButton.addEventListener("click", function() {
+
+    cartPage.style.display = "none";
+    mainContent.style.display = "block";
+
+});

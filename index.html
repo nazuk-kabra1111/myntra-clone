@@ -11,9 +11,9 @@
 </head>
 <body>
     <header class="navbar">
-    <a class="logo" href="#">
-      <img src="logo.png" alt="Myntra Logo">
-    </a>
+    <a class="logo" href="#" id="homeLogo">
+    <img src="logo.png" alt="Myntra Logo">
+</a>
     <nav class="nav-links">
       <a href="#">MEN</a>
       <a href="#">WOMEN</a>
@@ -30,7 +30,7 @@
     <div class="nav-actions">
       <a href="#" class="nav-action"><span class="action-icon"><i class="fa-regular fa-user" style="color: rgb(0, 0, 0);"></i></span><span>Profile</span></a>
       <a href="#" class="nav-action"><span class="action-icon"><i class="fa-regular fa-heart" style="color: rgb(0, 0, 0);"></i></span><span>Wishlist</span></a>
-      <a href="#" class="nav-action bag-action">
+      <a href="#" class="nav-action bag-action" id="bagButton">
         <span class="bag-icon-wrap">
             <span class="action-icon">
                 <i class="fa-solid fa-bag-shopping" style="color: rgb(0, 0, 0);"></i>
@@ -64,6 +64,20 @@
             <!-- Product cards are added here using JavaScript -->
         </section>
     </main>
+    <section id="cartPage" class="cart-page">
+
+    <div class="cart-heading">
+        <h2>My Shopping Bag</h2>
+        <button id="backButton">Continue Shopping</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        <h3>Total Amount: Rs. <span id="totalAmount">0</span></h3>
+    </div>
+
+</section>
 
   <script src="index.js"></script>
 </body>
