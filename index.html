@@ -43,6 +43,28 @@
   </header>
     <p id="emptyMessage" class="empty-message" hidden>No products found. Try another search.</p>
 
+    <main class="main-content">
+        <div class="listing-heading">
+            <div>
+                <h2>Fashion Store</h2>
+                <p>Discover the latest styles</p>
+            </div>
+
+            <div class="sort-container">
+                <label for="sortSelect">Sort by:</label>
+                <select id="sortSelect">
+                    <option value="default">Recommended</option>
+                    <option value="low-to-high">Price: Low to High</option>
+                    <option value="high-to-low">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <section id="productContainer" class="product-grid">
+            <!-- Product cards are added here using JavaScript -->
+        </section>
+    </main>
+
   <script src="index.js"></script>
 </body>
 </html>
