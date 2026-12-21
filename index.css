@@ -376,3 +376,22 @@ body {
     }
 }
 
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.quantity-controls button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #d4d5d9;
+    background-color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.quantity-controls span {
+    margin: 0 12px;
+    font-weight: bold;
+}

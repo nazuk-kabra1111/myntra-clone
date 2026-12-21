@@ -1,3 +1,8 @@
+
+// ==========================================
+// 1. PRODUCT DATA
+// ==========================================
+
 const products = [
     {
         id: 1,
@@ -81,6 +86,11 @@ const products = [
     }
 ];
 
+
+// ==========================================
+// 2. VARIABLES
+// ==========================================
+
 let cart = [];
 
 const productContainer = document.getElementById("productContainer");
@@ -89,60 +99,287 @@ const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const toast = document.getElementById("toast");
 
-// Display all product cards
+const bagButton = document.getElementById("bagButton");
+const mainContent = document.querySelector(".main-content");
+const cartPage = document.getElementById("cartPage");
+const cartItems = document.getElementById("cartItems");
+const totalAmount = document.getElementById("totalAmount");
+const backButton = document.getElementById("backButton");
+const homeLogo = document.getElementById("homeLogo");
+
+
+// ==========================================
+// 3. DISPLAY PRODUCTS ON HOME PAGE
+// ==========================================
+
 function displayProducts(productList) {
+
     productContainer.innerHTML = "";
 
     productList.forEach(function(product) {
+
         const productCard = document.createElement("div");
+
         productCard.className = "product-card";
 
         productCard.innerHTML = `
-    <img class="product-image" src="${product.image}" alt="${product.name}">
+            <img class="product-image" src="${product.image}" alt="${product.name}">
 
-    <div class="product-details">
-        <h3 class="product-brand">${product.brand}</h3>
-        <p class="product-name">${product.name}</p>
-        <span class="product-rating">${product.rating}</span>
+            <div class="product-details">
+                <h3 class="product-brand">${product.brand}</h3>
 
-        <p class="product-price">
-            Rs. ${product.price}
-            <span class="original-price">Rs. ${product.originalPrice}</span>
-            <span class="discount">${product.discount}</span>
-        </p>
-    </div>
+                <p class="product-name">${product.name}</p>
 
-    <button class="add-to-cart" data-id="${product.id}">
-        ADD TO CART
-    </button>
-`;
+                <span class="product-rating">${product.rating}</span>
+
+                <p class="product-price">
+                    Rs. ${product.price}
+                    <span class="original-price">Rs. ${product.originalPrice}</span>
+                    <span class="discount">${product.discount}</span>
+                </p>
+            </div>
+
+            <button class="add-to-cart" data-id="${product.id}">
+                ADD TO CART
+            </button>
+        `;
 
         productContainer.appendChild(productCard);
+
     });
+
 }
 
-// Add products to cart
+
+// ==========================================
+// 4. UPDATE CART COUNTER
+// ==========================================
+
+function updateCartCount() {
+
+    let count = 0;
+
+    cart.forEach(function(product) {
+
+        count = count + product.quantity;
+
+    });
+
+    cartCount.textContent = count;
+
+}
+
+
+// ==========================================
+// 5. ADD PRODUCTS TO CART
+// ==========================================
+
 productContainer.addEventListener("click", function(event) {
+
     if (event.target.classList.contains("add-to-cart")) {
 
         const productId = Number(event.target.getAttribute("data-id"));
 
         const selectedProduct = products.find(function(product) {
+
             return product.id === productId;
+
         });
 
-        cart.push(selectedProduct);
+        const existingProduct = cart.find(function(product) {
 
-        cartCount.textContent = cart.length;
+            return product.id === productId;
+
+        });
+
+        if (existingProduct) {
+
+            existingProduct.quantity++;
+
+        } else {
+
+            cart.push({
+                ...selectedProduct,
+                quantity: 1
+            });
+
+        }
+
+        updateCartCount();
 
         toast.textContent = selectedProduct.brand + " added to bag";
+
         toast.style.display = "block";
 
         setTimeout(function() {
+
             toast.style.display = "none";
+
         }, 1500);
+
     }
+
 });
+
+
+// ==========================================
+// 6. DISPLAY SHOPPING CART
+// ==========================================
+
+function displayCart() {
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = "<h3>Your shopping bag is empty!</h3>";
+
+    }
+
+    cart.forEach(function(product, index) {
+
+        total = total + (product.price * product.quantity);
+
+        const cartItem = document.createElement("div");
+
+        cartItem.className = "cart-item";
+
+        cartItem.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+
+            <div class="cart-item-details">
+
+                <h3>${product.brand}</h3>
+
+                <p>${product.name}</p>
+
+                <p>Rs. ${product.price}</p>
+
+                <div class="quantity-controls">
+
+                    <button class="decrease-quantity" data-index="${index}">
+                        -
+                    </button>
+
+                    <span>${product.quantity}</span>
+
+                    <button class="increase-quantity" data-index="${index}">
+                        +
+                    </button>
+
+                </div>
+
+                <button class="remove-button" data-index="${index}">
+                    REMOVE
+                </button>
+
+            </div>
+        `;
+
+        cartItems.appendChild(cartItem);
+
+    });
+
+    totalAmount.textContent = total;
+
+}
+
+
+// ==========================================
+// 7. INCREASE, DECREASE AND REMOVE PRODUCTS
+// ==========================================
+
+cartItems.addEventListener("click", function(event) {
+
+    const index = Number(event.target.getAttribute("data-index"));
+
+    if (event.target.classList.contains("increase-quantity")) {
+
+        cart[index].quantity++;
+
+    }
+
+    else if (event.target.classList.contains("decrease-quantity")) {
+
+        cart[index].quantity--;
+
+        if (cart[index].quantity === 0) {
+
+            cart.splice(index, 1);
+
+        }
+
+    }
+
+    else if (event.target.classList.contains("remove-button")) {
+
+        cart.splice(index, 1);
+
+    }
+
+    else {
+
+        return;
+
+    }
+
+    updateCartCount();
+
+    displayCart();
+
+});
+
+
+// ==========================================
+// 8. OPEN SHOPPING BAG
+// ==========================================
+
+bagButton.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    mainContent.style.display = "none";
+
+    cartPage.style.display = "block";
+
+    displayCart();
+
+});
+
+
+// ==========================================
+// 9. CONTINUE SHOPPING
+// ==========================================
+
+backButton.addEventListener("click", function() {
+
+    cartPage.style.display = "none";
+
+    mainContent.style.display = "block";
+
+});
+
+
+// ==========================================
+// 10. CLICK LOGO TO RETURN HOME
+// ==========================================
+
+homeLogo.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    cartPage.style.display = "none";
+
+    mainContent.style.display = "block";
+
+});
+
+
+// ==========================================
+// 11. SEARCH PRODUCTS
+// ==========================================
 
 searchInput.addEventListener("input", function() {
 
@@ -151,25 +388,19 @@ searchInput.addEventListener("input", function() {
     const filteredProducts = products.filter(function(product) {
 
         return product.brand.toLowerCase().includes(searchText) ||
-            product.name.toLowerCase().includes(searchText);
+               product.name.toLowerCase().includes(searchText);
 
     });
 
     displayProducts(filteredProducts);
-});
-
-const homeLogo = document.getElementById("homeLogo");
-
-// Return to home page when logo is clicked
-homeLogo.addEventListener("click", function(event) {
-
-    event.preventDefault();
-
-    cartPage.style.display = "none";
-    mainContent.style.display = "block";
 
 });
-// Sort products by price
+
+
+// ==========================================
+// 12. SORT PRODUCTS BY PRICE
+// ==========================================
+
 sortSelect.addEventListener("change", function() {
 
     let sortedProducts = [...products];
@@ -177,105 +408,30 @@ sortSelect.addEventListener("change", function() {
     if (sortSelect.value === "low-to-high") {
 
         sortedProducts.sort(function(a, b) {
+
             return a.price - b.price;
+
         });
 
-    } else if (sortSelect.value === "high-to-low") {
+    }
+
+    else if (sortSelect.value === "high-to-low") {
 
         sortedProducts.sort(function(a, b) {
+
             return b.price - a.price;
+
         });
 
     }
 
     displayProducts(sortedProducts);
+
 });
 
-// Display products when page loads
+
+// ==========================================
+// 13. DISPLAY PRODUCTS WHEN PAGE LOADS
+// ==========================================
+
 displayProducts(products);
-
-
-const bagButton = document.getElementById("bagButton");
-const mainContent = document.querySelector(".main-content");
-const cartPage = document.getElementById("cartPage");
-const cartItems = document.getElementById("cartItems");
-const totalAmount = document.getElementById("totalAmount");
-const backButton = document.getElementById("backButton");
-
-// Open shopping bag
-bagButton.addEventListener("click", function() {
-    mainContent.style.display = "none";
-    cartPage.style.display = "block";
-
-    displayCart();
-});
-bagButton.addEventListener("click", function(event) {
-
-    event.preventDefault();
-
-    mainContent.style.display = "none";
-    cartPage.style.display = "block";
-
-    displayCart();
-});
-
-// Display cart products
-function displayCart() {
-
-    cartItems.innerHTML = "";
-
-    let total = 0;
-
-    if (cart.length === 0) {
-        cartItems.innerHTML = "<h3>Your shopping bag is empty!</h3>";
-    }
-
-    cart.forEach(function(product, index) {
-
-        total = total + product.price;
-
-        const cartItem = document.createElement("div");
-        cartItem.className = "cart-item";
-
-        cartItem.innerHTML = `
-            <img src="${product.image}" alt="${product.name}">
-
-            <div class="cart-item-details">
-                <h3>${product.brand}</h3>
-                <p>${product.name}</p>
-                <p>Rs. ${product.price}</p>
-
-                <button class="remove-button" data-index="${index}">
-                    REMOVE
-                </button>
-            </div>
-        `;
-
-        cartItems.appendChild(cartItem);
-    });
-
-    totalAmount.textContent = total;
-}
-
-// Remove product from cart
-cartItems.addEventListener("click", function(event) {
-
-    if (event.target.classList.contains("remove-button")) {
-
-        const index = Number(event.target.getAttribute("data-index"));
-
-        cart.splice(index, 1);
-
-        cartCount.textContent = cart.length;
-
-        displayCart();
-    }
-});
-
-// Return to product listing
-backButton.addEventListener("click", function() {
-
-    cartPage.style.display = "none";
-    mainContent.style.display = "block";
-
-});
