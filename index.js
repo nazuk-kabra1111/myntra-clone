@@ -1,8 +1,4 @@
 
-// ==========================================
-// 1. PRODUCT DATA
-// ==========================================
-
 const products = [
     {
         id: 1,
@@ -87,10 +83,6 @@ const products = [
 ];
 
 
-// ==========================================
-// 2. VARIABLES
-// ==========================================
-
 let cart = [];
 
 const productContainer = document.getElementById("productContainer");
@@ -107,10 +99,6 @@ const totalAmount = document.getElementById("totalAmount");
 const backButton = document.getElementById("backButton");
 const homeLogo = document.getElementById("homeLogo");
 
-
-// ==========================================
-// 3. DISPLAY PRODUCTS ON HOME PAGE
-// ==========================================
 
 function displayProducts(productList) {
 
@@ -150,11 +138,6 @@ function displayProducts(productList) {
 
 }
 
-
-// ==========================================
-// 4. UPDATE CART COUNTER
-// ==========================================
-
 function updateCartCount() {
 
     let count = 0;
@@ -168,11 +151,6 @@ function updateCartCount() {
     cartCount.textContent = count;
 
 }
-
-
-// ==========================================
-// 5. ADD PRODUCTS TO CART
-// ==========================================
 
 productContainer.addEventListener("click", function(event) {
 
@@ -220,11 +198,6 @@ productContainer.addEventListener("click", function(event) {
     }
 
 });
-
-
-// ==========================================
-// 6. DISPLAY SHOPPING CART
-// ==========================================
 
 function displayCart() {
 
@@ -287,10 +260,6 @@ function displayCart() {
 }
 
 
-// ==========================================
-// 7. INCREASE, DECREASE AND REMOVE PRODUCTS
-// ==========================================
-
 cartItems.addEventListener("click", function(event) {
 
     const index = Number(event.target.getAttribute("data-index"));
@@ -302,39 +271,23 @@ cartItems.addEventListener("click", function(event) {
     }
 
     else if (event.target.classList.contains("decrease-quantity")) {
-
         cart[index].quantity--;
-
         if (cart[index].quantity === 0) {
 
             cart.splice(index, 1);
-
         }
-
     }
-
     else if (event.target.classList.contains("remove-button")) {
-
         cart.splice(index, 1);
-
     }
-
     else {
-
         return;
-
     }
 
     updateCartCount();
-
     displayCart();
 
 });
-
-
-// ==========================================
-// 8. OPEN SHOPPING BAG
-// ==========================================
 
 bagButton.addEventListener("click", function(event) {
 
@@ -349,10 +302,6 @@ bagButton.addEventListener("click", function(event) {
 });
 
 
-// ==========================================
-// 9. CONTINUE SHOPPING
-// ==========================================
-
 backButton.addEventListener("click", function() {
 
     cartPage.style.display = "none";
@@ -360,12 +309,6 @@ backButton.addEventListener("click", function() {
     mainContent.style.display = "block";
 
 });
-
-
-// ==========================================
-// 10. CLICK LOGO TO RETURN HOME
-// ==========================================
-
 homeLogo.addEventListener("click", function(event) {
 
     event.preventDefault();
@@ -375,11 +318,6 @@ homeLogo.addEventListener("click", function(event) {
     mainContent.style.display = "block";
 
 });
-
-
-// ==========================================
-// 11. SEARCH PRODUCTS
-// ==========================================
 
 searchInput.addEventListener("input", function() {
 
@@ -396,11 +334,6 @@ searchInput.addEventListener("input", function() {
 
 });
 
-
-// ==========================================
-// 12. SORT PRODUCTS BY PRICE
-// ==========================================
-
 sortSelect.addEventListener("change", function() {
 
     let sortedProducts = [...products];
@@ -412,9 +345,7 @@ sortSelect.addEventListener("change", function() {
             return a.price - b.price;
 
         });
-
     }
-
     else if (sortSelect.value === "high-to-low") {
 
         sortedProducts.sort(function(a, b) {
@@ -428,10 +359,5 @@ sortSelect.addEventListener("change", function() {
     displayProducts(sortedProducts);
 
 });
-
-
-// ==========================================
-// 13. DISPLAY PRODUCTS WHEN PAGE LOADS
-// ==========================================
 
 displayProducts(products);
